@@ -9,7 +9,7 @@ export const PANEL_TABS = ["today", ...TABS];
 export const STUDENT_KEY = "pronote-panel-student";
 
 export const PANEL_STYLE = `
-  :host { display: block; min-height: 100%; background: var(--primary-background-color); color: var(--primary-text-color); --pc-natural-width: auto; }
+  :host { display: block; min-height: 100%; background: transparent; color: var(--primary-text-color); --pc-natural-width: auto; }
   :host::before { display: none; }
   /* The top bar: the cards' illustrated banner across the page (wall, desk, parquet), the student shown as its title,
      the students as a segmented choice under the subtitle, round glass buttons at the right; the text tabs under it. */
