@@ -47,9 +47,11 @@ export const BASE_STYLE = `
   /* Buttons: never filled, smoked glass with an outline; the active one has its icon and text in the accent color. */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 500;
          padding: 5px 12px; border-radius: 18px; color: var(--primary-text-color); min-width: 0;
-         background: color-mix(in srgb, var(--primary-text-color) 5%, transparent); border: 1px solid var(--divider-color, rgba(127,127,127,.3)); }
-  .btn:hover { background: color-mix(in srgb, var(--pc-accent) 10%, transparent); }
-  .btn .icon { width: 16px; height: 16px; color: var(--pc-accent); }
+         background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+  .btn:hover { background: color-mix(in srgb, var(--pc-accent) 8%, transparent); border-color: color-mix(in srgb, var(--pc-accent) 40%, transparent); }
+  .btn .icon { width: 16px; height: 16px; }
+  .btn[aria-pressed="true"] { border-color: color-mix(in srgb, var(--pc-accent) 60%, transparent); color: color-mix(in srgb, var(--pc-accent) 40%, var(--primary-text-color, #212121)); }
+  .btn[aria-pressed="true"] .icon { color: var(--pc-accent); }
   /* Text tabs (students, sections): the active one underlined in the accent color. */
   .tabs { display: flex; gap: 2px; padding: 8px 12px 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--divider-color, rgba(127,127,127,.2)); }
   .tabs::-webkit-scrollbar { display: none; }
@@ -133,8 +135,6 @@ export const BASE_STYLE = `
 
 export const FULL_STYLE = `
   .daybar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .daybar .btn[aria-pressed="true"] { color: var(--pc-accent-text); border-color: color-mix(in srgb, var(--pc-accent) 55%, transparent);
-                                      background: color-mix(in srgb, var(--pc-accent) 10%, transparent); }
   .daybar .hours { margin-left: auto; font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; }
   .summary { display: flex; flex-wrap: wrap; gap: 6px; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 6px; }
