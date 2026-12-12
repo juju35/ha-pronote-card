@@ -4,7 +4,7 @@
 
 ### Fixes
 - Translations: a card built before its language had loaded (masonry view, a cached view, a cold start of the Home Assistant app) now switches to its language once the file is in, instead of staying in English; a language file that fails to load is fetched again a few times; the language picked in Home Assistant is fetched at once too. The visual editor's labels and options follow as well.
-- Buttons (day, period, popup Close): an outline on a see-through face, the pressed one outlined and written in the accent color, as on the other ha-* cards; no more tinted face.
+- Buttons (day, period, popup Close, the panel's student switch): an outline on a see-through face, the pressed one outlined and written in the accent color, as on the other ha-* cards; no more tinted face.
 
 ## 1.5.8 - 2026-12-10
 

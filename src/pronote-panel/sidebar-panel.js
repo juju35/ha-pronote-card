@@ -25,13 +25,16 @@ export const PANEL_STYLE = `
   .rbtn .icon { width: 18px; height: 18px; }
   .night .rbtn { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
   .night .rbtn:hover { background: rgba(255,255,255,.22); }
-  .seg { display: inline-flex; gap: 2px; margin-top: 3px; padding: 2px; border-radius: 12px; background: rgba(255,255,255,.5); align-self: flex-start;
+  /* Students: a segmented control as on the ha-* cards, no frame of its own, each name an outline button (the frosted
+     face of the banner's buttons), the current one outlined in the accent color, no tint; same 22 px height. */
+  .seg { display: inline-flex; gap: 4px; margin-top: 3px; align-self: flex-start;
          max-width: 100%; overflow-x: auto; scrollbar-width: none; box-sizing: border-box; }
   .seg::-webkit-scrollbar { display: none; }
-  .night .seg { background: rgba(255,255,255,.1); }
-  .seg button { all: unset; font-size: 11px; line-height: 16px; padding: 1px 9px; border-radius: 10px; cursor: pointer; white-space: nowrap; flex: none; }
-  .seg button[aria-pressed="true"] { background: rgba(255,255,255,.85); color: ${ACCENTS[0]}; font-weight: 600; }
-  .night .seg button[aria-pressed="true"] { background: rgba(255,255,255,.2); color: #fff; }
+  .seg button { all: unset; box-sizing: border-box; font-size: 11px; line-height: 16px; padding: 2px 9px; border-radius: 10px; cursor: pointer; white-space: nowrap; flex: none;
+                background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.7); }
+  .night .seg button { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); }
+  .seg button[aria-pressed="true"] { border-color: color-mix(in srgb, ${ACCENTS[0]} 60%, transparent); color: ${ACCENTS[0]}; font-weight: 600; }
+  .night .seg button[aria-pressed="true"] { border-color: color-mix(in srgb, ${ACCENTS[1]} 60%, transparent); color: color-mix(in srgb, ${ACCENTS[1]} 55%, #fff); }
   .tabs.sections { padding: 0 12px; background: var(--card-background-color); }
   .tabs.sections .tab { font-size: 14px; padding: 10px 10px 9px; }
   main { padding: 16px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
