@@ -529,3 +529,43 @@ test("mini editor: every option of the full card used by the detailed view, with
   for (const name of mini) assert.ok(pc.STRINGS.fr[name], name);
   assert.deepEqual(plain(pc.PronoteMiniCardEditor.defaults), plain(pc.PronoteCardEditor.defaults));
 });
+
+test("editor: the schema and labels are set again once the language's translations load", () => {
+  const ed = new pc.PronoteCardEditor();
+  ed.setConfig({ language: "fr" });
+  const hass = makeHass();
+  ed.hass = hass;
+  const form = ed._form;
+  const first = form.schema;
+  const label = form.computeLabel;
+  // A state change with nothing new: the form is left alone.
+  ed.hass = hass;
+  assert.equal(form.schema, first);
+  // The French table filled in after a first render (as when its file loads): new schema and label function.
+  const saved = pc.STRINGS.fr.lang_auto;
+  pc.STRINGS.fr.lang_auto = "Auto (chargé)";
+  try {
+    ed.hass = hass;
+    assert.notEqual(form.schema, first);
+    assert.notEqual(form.computeLabel, label);
+    assert.ok(JSON.stringify(form.schema).includes("Auto (chargé)"));
+  } finally {
+    pc.STRINGS.fr.lang_auto = saved;
+  }
+});
+
+test("charter: no filled button — an outline on a see-through face, at rest and pressed, on both cards and in the popup", () => {
+  for (const Card of [pc.PronoteCard, pc.PronoteMiniCard]) {
+    const css = html(render(Card)).replace(/<\/?style>/g, "");
+    // Every rule that styles a text button (outside of hover) leaves its face see-through.
+    for (const [, sel, body] of css.matchAll(/([^{}]*\.btn[^{}]*)\{([^}]*)\}/g)) {
+      if (/:hover/.test(sel)) continue;
+      const bg = body.match(/background(?:-color)?:\s*([^;]+)/);
+      if (bg) assert.equal(bg[1].trim(), "transparent", `${sel.trim()} is filled: ${bg[1]}`);
+    }
+    const btn = css.match(/\.btn \{([^}]*)\}/)[1];
+    assert.match(btn, /border: 1px solid color-mix\(in srgb, var\(--primary-text-color, #212121\) 18%, transparent\)/);
+    assert.match(btn, /border-radius: 18px/);
+    assert.match(css, /\.btn\[aria-pressed="true"\] \{ border-color: color-mix\(in srgb, var\(--pc-accent\) 60%, transparent\); color: color-mix\(in srgb, var\(--pc-accent\) 40%/);
+  }
+});

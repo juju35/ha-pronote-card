@@ -153,8 +153,9 @@ export class PronotePanel extends PronoteCard {
       acts: ".pbar .rbtns > *",
       side: ".pbar .seg",
       accent: "#2e7d32",
-      css: `.pf-end .seg { margin-top:0; background:var(--secondary-background-color, rgba(127,127,127,.12)); }
-        .pf-end .seg button[aria-pressed="true"] { background:var(--card-background-color, #fff); }`,
+      css: `.pf-end .seg { margin-top:0; }
+        .pf-end .seg button { background:transparent; border-color:color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+        .pf-end .seg button[aria-pressed="true"] { border-color:color-mix(in srgb, ${ACCENTS[0]} 60%, transparent); }`,
       folded,
       menu: () => ({ hass: this._hass, narrow: this._narrow, show: Boolean(this._narrow) }),
     });

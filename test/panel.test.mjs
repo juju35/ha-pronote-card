@@ -133,3 +133,13 @@ test("the panel is not rewritten under a press: the update waits for the release
   p._update();
   assert.match(html(p), /aria-selected="true"><span>Grades</);
 });
+
+test("charter: the students' segmented control — no frame, each name outlined, the current one in the accent color, no tint", () => {
+  const css = html(open());
+  assert.doesNotMatch(css.match(/\.seg \{([^}]*)\}/)[1], /background|border:|padding/);
+  assert.match(css, /\.seg button \{[^}]*border: 1px solid/);
+  for (const [, body] of css.matchAll(/\.seg button\[aria-pressed="true"\] \{([^}]*)\}/g)) {
+    assert.doesNotMatch(body, /background/);
+    assert.match(body, /border-color:\s?color-mix\(in srgb, #[0-9a-f]{6} 60%, transparent\)/);
+  }
+});
