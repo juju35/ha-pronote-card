@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="#17795d"/>
-  <path d="M128 64L40 106l88 42 88-42z" fill="#fff"/>
-  <path d="M80 126v34c0 16 22 28 48 28s48-12 48-28v-34l-48 23z" fill="#fff"/>
-  <path d="M206 110v44" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
-  <circle cx="192" cy="192" r="40" fill="#EF9F27" stroke="#17795d" stroke-width="8"/>
-  <path d="M168 210l12-34 12 34M173 198h14M206 184v24M194 196h24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<defs><linearGradient id="ghapronotecard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4CD07D"/><stop offset="1" stop-color="#1E9B52"/></linearGradient>
+<linearGradient id="shapronotecard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect x="8" y="8" width="240" height="240" rx="56" fill="url(#ghapronotecard)"/>
+<rect x="8" y="8" width="240" height="240" rx="56" fill="url(#shapronotecard)"/>
+<g transform="translate(46 42) scale(5.1)" fill="#fff"><path d="M8.82 17L13 19.28V22H6C4.89 22 4 21.11 4 20V4C4 2.9 4.89 2 6 2H7V9L9.5 7.5L12 9V2H18C19.1 2 20 2.89 20 4V12.54L18.5 11.72L8.82 17M24 17L18.5 14L13 17L18.5 20L24 17M15 19.09V21.09L18.5 23L22 21.09V19.09L18.5 21L15 19.09Z"/></g>
+<circle cx="196" cy="196" r="46" fill="#fff"/>
+<circle cx="196" cy="196" r="39" fill="#1E9B52"/>
+<g transform="translate(175 175) scale(1.75)" fill="#fff"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></g>
 </svg>
