@@ -7,6 +7,7 @@ export default {
   today: "Heute",
   tomorrow: "Morgen",
   no_lessons: "Kein Unterricht",
+  school_break: "Schulferien",
   no_more_lessons: "Kein Unterricht mehr",
   lunch_break: "Mittagspause",
   canceled: "Entfällt",

@@ -7,6 +7,7 @@ export default {
   today: "Danes",
   tomorrow: "Jutri",
   no_lessons: "Ni pouka",
+  school_break: "Šolske počitnice",
   no_more_lessons: "Ni več pouka",
   lunch_break: "Odmor za kosilo",
   canceled: "Odpade",

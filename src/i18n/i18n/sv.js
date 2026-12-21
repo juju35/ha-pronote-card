@@ -7,6 +7,7 @@ export default {
   today: "Idag",
   tomorrow: "I morgon",
   no_lessons: "Inga lektioner",
+  school_break: "Skollov",
   no_more_lessons: "Inga fler lektioner",
   lunch_break: "Lunchrast",
   canceled: "Inställd",

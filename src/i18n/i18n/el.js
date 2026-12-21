@@ -7,6 +7,7 @@ export default {
   today: "Σήμερα",
   tomorrow: "Αύριο",
   no_lessons: "Χωρίς μαθήματα",
+  school_break: "Σχολικές διακοπές",
   no_more_lessons: "Δεν υπάρχουν άλλα μαθήματα",
   lunch_break: "Μεσημεριανό διάλειμμα",
   canceled: "Ακυρώθηκε",

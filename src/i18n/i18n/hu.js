@@ -7,6 +7,7 @@ export default {
   today: "Ma",
   tomorrow: "Holnap",
   no_lessons: "Nincs óra",
+  school_break: "Iskolai szünet",
   no_more_lessons: "Nincs több óra",
   lunch_break: "Ebédszünet",
   canceled: "Elmarad",

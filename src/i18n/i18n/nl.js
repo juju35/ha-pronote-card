@@ -7,6 +7,7 @@ export default {
   today: "Vandaag",
   tomorrow: "Morgen",
   no_lessons: "Geen lessen",
+  school_break: "Schoolvakantie",
   no_more_lessons: "Geen lessen meer",
   lunch_break: "Middagpauze",
   canceled: "Vervallen",
