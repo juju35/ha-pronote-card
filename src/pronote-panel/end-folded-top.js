@@ -113,7 +113,6 @@ export class PronotePanel extends PronoteCard {
     const folded = Boolean(this.hasAttribute?.("pf-folded"));
     this._html = html;
     this.shadowRoot.innerHTML = html;
-    this._schoolNotice();
     this._attachFold(folded);
     this._syncMenu();
     if (kept) this._restoreFocus(kept);
@@ -243,9 +242,9 @@ export class PronotePanel extends PronoteCard {
             .join("")}</div>`
         : "";
     const refresh = esc(this._t("refresh"));
-    return `<div class="pbar banner${night}">${deskSvg(b.scene, this._uid, b.stamp, b.count)}
+    return `<div class="pbar banner${night}">${deskSvg(b.scene, this._uid, b.stamp, b.count, this._closure?.scene)}
       <div class="htext">${menu}<div class="type-icon${state ? ` ${state}` : ""}">${svgIcon("school")}</div><div class="titles">
-        <div class="trow"><div class="name">${esc(title)}</div>${chip}</div>${sub ? `<div class="sub">${esc(sub)}</div>` : ""}${seg}</div></div>
+        <div class="trow"><div class="name">${esc(title)}</div>${chip}</div>${this._subHtml(sub)}${seg}</div></div>
       <div class="rbtns"><button class="rbtn" data-action="refresh" title="${refresh}" aria-label="${refresh}">${svgIcon("refresh")}</button></div></div>`;
   }
 

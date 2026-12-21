@@ -94,13 +94,15 @@ export class PronoteBase extends HTMLElement {
     };
   }
 
-  _schoolNotice() {
-    schoolNotice(this);
+  // The school closure changed after the state update that asked for it.
+  _schoolRedraw() {
+    this._lastDeps = null;
+    this._update();
   }
 
   set hass(hass) {
     this._hass = hass;
-    this._schoolNotice();
+    schoolNotice(this);
     const deps = this._deps();
     const prev = this._lastDeps;
     if (deps && prev && deps.length === prev.length && deps.every((d, i) => d === prev[i])) return;
@@ -120,7 +122,7 @@ export class PronoteBase extends HTMLElement {
     const { students } = findStudents(h, this._config);
     if (!students) return null;
     const ids = students.flatMap((s) => [...Object.values(s.entities), ...Object.values(s.periods || {}).flatMap((p) => Object.values(p))]);
-    return [h.entities, h.devices, h.language, h.locale, h.themes?.darkMode, Math.floor(now() / 60000), ...ids.map((id) => h.states[id])];
+    return [h.entities, h.devices, h.language, h.locale, h.themes?.darkMode, this._closure, Math.floor(now() / 60000), ...ids.map((id) => h.states[id])];
   }
 
   // A click elsewhere on the page folds the sections back to their defaults and closes the popup.
@@ -211,7 +213,6 @@ export class PronoteBase extends HTMLElement {
     const kept = this._popup || this._byPointer ? null : this._focusedSpot();
     this._html = html;
     this.shadowRoot.innerHTML = html;
-    this._schoolNotice();
     this._fitPill();
     if (kept) this._restoreFocus(kept);
     if (this._popup) this.shadowRoot.querySelector('.modal [data-action="popup_close"]')?.focus?.({ preventScroll: true });
@@ -242,7 +243,7 @@ export class PronoteBase extends HTMLElement {
       };
       if (fits()) continue;
       t.classList.add("below");
-      for (const sub of t.querySelectorAll(".sub, .status")) sub.title = sub.scrollWidth > sub.clientWidth ? sub.textContent.trim() : "";
+      for (const sub of t.querySelectorAll(".sub:not(.closed), .status")) sub.title = sub.scrollWidth > sub.clientWidth ? sub.textContent.trim() : "";
       const text = chip.querySelector(".chip-text");
       const banner = t.closest(".banner");
       const tb = t.getBoundingClientRect();
@@ -510,6 +511,13 @@ export class PronoteBase extends HTMLElement {
     return pick("none", e.homework ? this._t("no_homework_for", { day }) : "", e.homework, "idle");
   }
 
+  // The subtitle: the class, then the school closure, which stays whole while the class is cut first.
+  _subHtml(sub) {
+    const c = this._closure;
+    if (!c) return sub ? `<div class="sub">${esc(sub)}</div>` : "";
+    return `<div class="sub closed" title="${esc([sub, c.full].filter(Boolean).join(" · "))}">${sub ? `<span class="who">${esc(sub)} ·</span>` : ""}<span>${sub ? " " : ""}${esc(c.text)}</span></div>`;
+  }
+
   _header(s, students, days) {
     const c = this._config;
     // The title is the student shown (the one of the selected tab when the card shows several).
@@ -522,7 +530,7 @@ export class PronoteBase extends HTMLElement {
         <div class="type-icon${state ? ` ${state}` : ""}">${svgIcon("school")}</div>
         <div class="titles">
           <div class="trow"><div class="name">${esc(title)}</div>${this._chip(s, days, state)}</div>
-          ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
+          ${this._subHtml(sub)}
         </div>
         ${this._zoomButton()}
       </div>`;
@@ -543,12 +551,12 @@ export class PronoteBase extends HTMLElement {
     const zoom = this._zoomButton();
     return `
       <div class="banner${isNight(this._hass, this._config) ? " night" : ""}${zoom ? " zoomable" : ""}">
-        ${deskSvg(b.scene, this._uid, b.stamp, b.count)}
+        ${deskSvg(b.scene, this._uid, b.stamp, b.count, this._closure?.scene)}
         <div class="htext">
           <div class="type-icon${icon ? ` ${icon}` : ""}">${svgIcon("school")}</div>
           <div class="titles">
             <div class="trow"><div class="name">${esc(title)}</div>${this._chip(s, days, icon)}</div>
-            ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
+            ${this._subHtml(sub)}
             ${status}
           </div>
         </div>

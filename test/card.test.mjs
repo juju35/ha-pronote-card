@@ -1,7 +1,7 @@
 // Rendering of the full and mini cards from the mock Pronote states (clock frozen on Tuesday 17 November 2026, 10:20).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { canceled, devices, entities, homeworkDone, homeworkToDo, states } from "../scripts/mock-states.mjs";
+import { canceled, closed, devices, entities, homeworkDone, homeworkToDo, states } from "../scripts/mock-states.mjs";
 import { load } from "./load.mjs";
 
 const pc = load();
@@ -582,5 +582,18 @@ test("charter: no filled button — an outline on a see-through face, at rest an
     assert.match(btn, /border: 1px solid color-mix\(in srgb, var\(--primary-text-color, #212121\) 18%, transparent\)/);
     assert.match(btn, /border-radius: 18px/);
     assert.match(css, /\.btn\[aria-pressed="true"\] \{ border-color: color-mix\(in srgb, var\(--pc-accent\) 60%, transparent\); color: color-mix\(in srgb, var\(--pc-accent\) 40%/);
+  }
+});
+
+test("a school closure is drawn in the header: the season's picture, its name in the subtitle, no bar above", () => {
+  for (const Card of [pc.PronoteCard, pc.PronoteMiniCard]) {
+    let out = html(render(Card, ALEX, makeHass(closed("Christmas holidays"))));
+    assert.match(out, /<div class="sub closed" title="[^"]*Christmas holidays">[\s\S]*?<span> ?Christmas holidays<\/span><\/div>/);
+    assert.match(out, /var\(--cl-snow/, "the snow of the Christmas picture");
+    assert.doesNotMatch(out, /url\(#pc-bag/, "no schoolbag");
+    assert.match(out, /class="chip/, "the status pill stays");
+    out = html(render(Card, { ...ALEX, illustration: false }, makeHass(closed("Christmas holidays"))));
+    assert.match(out, /class="sub closed"/, "named without the picture too");
+    assert.doesNotMatch(html(render(Card, ALEX, makeHass({}))), /sub closed/);
   }
 });

@@ -269,3 +269,11 @@ export const homeworkDone = {
   ...homeworkToDo,
   ...at(AH, { homework: alexHomework.map((h) => (h.date === NEXT_DAY ? { ...h, done: true } : h)), todo_counter: 2 }),
 };
+
+// A school closure read from the calendars (school break, or public holiday), the homework done and all information read.
+export const closed = (message, isPublic = false) => ({
+  ...homeworkDone,
+  ...at("sensor.pronote_alex_moreau_information_and_surveys", { information_and_surveys: [] }),
+  "calendar.vacances_scolaires": { entity_id: "calendar.vacances_scolaires", state: isPublic ? "off" : "on", attributes: isPublic ? {} : { message } },
+  "calendar.france": { entity_id: "calendar.france", state: isPublic ? "on" : "off", attributes: isPublic ? { message } : {} },
+});

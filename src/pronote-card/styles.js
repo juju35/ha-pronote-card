@@ -28,7 +28,7 @@ export const BASE_STYLE = `
   .type-icon .icon { width: 24px; height: 24px; fill: var(--pc-accent); transition: fill .3s ease; }
   .type-icon:is(.ok, .warn, .crit, .idle, .active) .icon { fill: color-mix(in srgb, var(--pc-tint) 60%, var(--primary-text-color)); }
   .titles { flex: 1 1 0; min-width: 5ch; }
-  :host([hide-title]) .titles .name, :host([hide-subtitle]) .titles > .sub { display: none; }
+  :host([hide-title]) .titles .name, :host([hide-subtitle]) .titles > .sub:not(.closed), :host([hide-subtitle]) .sub.closed > .who { display: none; }
   /* Title row (both headers): the name, then the status pill right after it, only when the whole name and the whole
      label fit there (measured by the card, see _fitPill); else the pill takes a line of its own under the subtitle
      (the subtitle kept to one line), and when even that does not fit, only its dot stays (its label in its title). */
@@ -42,6 +42,7 @@ export const BASE_STYLE = `
   .titles.dot-only .trow > .chip .chip-text { display: none; }
   @container (max-width: 200px) { .trow > .chip { padding: 4px; } .trow > .chip .chip-text { display: none; } }
   .name { font-size: 16px; font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub.closed { display: flex; } .sub.closed > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; } .sub.closed > .who { flex: 0 9999 auto; }
   .sub { font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .warning { padding: 16px; color: color-mix(in srgb, var(--pc-warn) 50%, var(--primary-text-color)); }
   /* Buttons: never filled, smoked glass with an outline; the active one has its icon and text in the accent color. */

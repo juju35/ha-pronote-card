@@ -1,7 +1,7 @@
 // The README screenshots (PNG) and animations (GIF) rendered by scripts/screenshots.mjs.
 // Every capture has a twin in the other theme ("-dark" for a light capture, "-light" for a dark one)
 // that shows exactly the same state: only the theme differs (checked by test/screenshots.test.mjs).
-import { canceled, homeworkDone, homeworkToDo, inClass } from "./mock-states.mjs";
+import { canceled, closed, homeworkDone, homeworkToDo, inClass } from "./mock-states.mjs";
 
 // The light capture and its dark twin.
 const both = (file, type, width, config = {}, extra = {}) => [
@@ -27,6 +27,13 @@ export const shots = [
   // The optional sidebar panel (its Today and Grades tabs), within the 1000 px viewport.
   ...both("panel", "pronote-panel", 960),
   ...both("panel-grades", "pronote-panel", 960, ALEX, { clicks: ['[data-action="tab"][data-tab="grades"]'] }),
+  // The header during each school closure: one picture per season, bunting on a public holiday.
+  ...both("mini-card-christmas", "pronote-mini-card", 380, ALEX, { overrides: closed("Christmas holidays") }),
+  ...both("mini-card-winter", "pronote-mini-card", 380, ALEX, { overrides: closed("Winter holidays") }),
+  ...both("mini-card-spring", "pronote-mini-card", 380, ALEX, { overrides: closed("Spring holidays") }),
+  ...both("mini-card-summer", "pronote-mini-card", 380, ALEX, { overrides: closed("Summer holidays") }),
+  ...both("mini-card-autumn", "pronote-mini-card", 380, ALEX, { overrides: closed("Autumn holidays") }),
+  ...both("mini-card-public-holiday", "pronote-mini-card", 380, ALEX, { overrides: closed("Armistice Day", true) }),
 ];
 
 // One GIF per animated state of the picture (see sceneSvg in the bundled card source (test/source.mjs)).
