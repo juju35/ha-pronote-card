@@ -179,7 +179,7 @@ language: fr
 | `illustration` | both | `true` | Illustrated header (desk scene following the homework, grades and school information, with the status on the wall); `false` shows the classic header with the status chip |
 | `illustration_theme` | both | `auto` | Day or night version of the illustration: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_title` | both | `true` | Show the title in the header (e.g. `false` under a section heading of your own) |
-| `show_subtitle` | both | `true` | Show the class and the school under the title |
+| `show_subtitle` | both | `true` | Show the class and the school under the title (the name of a school closure is always shown) |
 | `show_picture` | both | `true` | Show the animated picture of the school |
 | `show_room` | both | `true` | Show the rooms of the lessons |
 | `show_teacher` | both | `true` | Show the teachers of the lessons |
