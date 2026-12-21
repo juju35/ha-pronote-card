@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.1 - 2026-12-21
+
+### Fixes
+- During a long school break, the timetable stays on **Today** instead of opening on the first day back, and the summary shows **School break** with the date and time of the first lesson. The day back stays one click away.
+
 ## 1.7.0 - 2026-12-21
 
 ### Features
