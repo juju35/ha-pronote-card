@@ -7,6 +7,7 @@ export default {
   today: "Astăzi",
   tomorrow: "Mâine",
   no_lessons: "Nicio oră",
+  school_break: "Vacanță școlară",
   no_more_lessons: "Nu mai sunt ore",
   lunch_break: "Pauza de prânz",
   canceled: "Anulată",

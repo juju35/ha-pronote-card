@@ -7,6 +7,7 @@ export default {
   today: "Šodien",
   tomorrow: "Rīt",
   no_lessons: "Nav stundu",
+  school_break: "Skolas brīvlaiks",
   no_more_lessons: "Vairs nav stundu",
   lunch_break: "Pusdienu pārtraukums",
   canceled: "Atcelta",

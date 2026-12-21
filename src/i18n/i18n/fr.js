@@ -7,6 +7,7 @@ export default {
   today: "Aujourd'hui",
   tomorrow: "Demain",
   no_lessons: "Pas de cours",
+  school_break: "Pause scolaire",
   no_more_lessons: "Plus de cours",
   lunch_break: "Pause déjeuner",
   canceled: "Annulé",
