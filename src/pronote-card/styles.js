@@ -42,7 +42,7 @@ export const BASE_STYLE = `
   .titles.dot-only .trow > .chip .chip-text { display: none; }
   @container (max-width: 200px) { .trow > .chip { padding: 4px; } .trow > .chip .chip-text { display: none; } }
   .name { font-size: 16px; font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sub.closed { display: flex; } .sub.closed > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; } .sub.closed > .who { flex: 0 9999 auto; }
+  .sub.closed { display: flex; } .sub.closed > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sub.closed > .who { flex: 0 9999 auto; margin-right: .3em; }
   .sub { font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .warning { padding: 16px; color: color-mix(in srgb, var(--pc-warn) 50%, var(--primary-text-color)); }
   /* Buttons: never filled, smoked glass with an outline; the active one has its icon and text in the accent color. */
