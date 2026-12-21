@@ -1,3 +1,4 @@
+import { schoolNotice } from "./school.js";
 // ── Lessons ──
 // A lesson of the day as the cards draw it, from the `lessons` attribute of a timetable sensor.
 import { esc, intlLocale, list, t, valid } from "./core.js";
@@ -93,8 +94,13 @@ export class PronoteBase extends HTMLElement {
     };
   }
 
+  _schoolNotice() {
+    schoolNotice(this);
+  }
+
   set hass(hass) {
     this._hass = hass;
+    this._schoolNotice();
     const deps = this._deps();
     const prev = this._lastDeps;
     if (deps && prev && deps.length === prev.length && deps.every((d, i) => d === prev[i])) return;
@@ -205,6 +211,7 @@ export class PronoteBase extends HTMLElement {
     const kept = this._popup || this._byPointer ? null : this._focusedSpot();
     this._html = html;
     this.shadowRoot.innerHTML = html;
+    this._schoolNotice();
     this._fitPill();
     if (kept) this._restoreFocus(kept);
     if (this._popup) this.shadowRoot.querySelector('.modal [data-action="popup_close"]')?.focus?.({ preventScroll: true });
