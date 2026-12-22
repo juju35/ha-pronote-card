@@ -41,10 +41,13 @@ export const PRONOTE_PHONE_CSS = `
   .pbar.banner { height: calc(90px + var(--ph-t,0px)); }
   .pbar .htext { top: var(--ph-t,0px); left: calc(4px + var(--ph-l,0px)); }
   .pbar .rbtns { top: calc(8px + var(--ph-t,0px)); right: calc(8px + var(--ph-r,0px)); }
-  .pbar .pc-desk { right: calc(44px + var(--ph-r,0px)); }
-  @media (max-width: 600px) { .pbar .htext { right: calc(min(200px, calc(62% - 44px)) * .52 + 44px + var(--ph-r,0px)); } }
   :host([ph-tall]) .pbar.banner { height: calc(118px + var(--ph-t,0px)); }
-  :host([ph-tall]) .pbar .htext { bottom: 38px; right: calc(48px + var(--ph-r,0px)); }
-  :host([ph-tall]) .pbar .rbtns { top: calc(18px + var(--ph-t,0px)); }
-  :host([ph-tall]) .pbar .pc-desk { display: block; right: 0; width: 150px; height: 52px; --sf0: 0px; --sf1: 24px; --sf2: 0px; }
+  :host([ph-tall]) .pbar .htext { bottom: 60px; right: calc(48px + var(--ph-r,0px)); }
+  :host([ph-tall]) .pbar .rbtns { top: calc(12px + var(--ph-t,0px)); }
+  /* The whole scene under the title and the buttons. */
+  :host([ph-tall]) .pbar .hd-win { display: block; right: calc(8px + var(--ph-r,0px)); left: calc(8px + var(--ph-l,0px)); width: auto; height: 54px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  :host([ph-tall]) .pbar .hd-scene { left: 0; width: 100%; height: 100%; }
+  :host([ph-tall]) .pbar .hrow { flex-direction: row; align-items: center; gap: 8px; }
+  :host([ph-tall]) .pbar .hrow .sub { display: block; }
+  :host([ph-tall]) .pbar .hrow .sub.closed { display: flex; }
 `;

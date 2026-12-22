@@ -24,9 +24,12 @@ export const shots = [
   ...both("mini-card-students", "pronote-mini-card", 380, {}, { clicks: ['[data-action="student"][data-id="pronote_sam"]'] }),
   // The mini card expanded by its detail button: the full card, at the full card's width.
   ...both("mini-card-zoom", "pronote-mini-card", 460, ALEX, { clicks: ['[data-action="zoom"]'] }),
-  // The optional sidebar panel (its Today and Grades tabs), within the 1000 px viewport.
+  // The optional sidebar panel (one header per tab), within the 1000 px viewport.
   ...both("panel", "pronote-panel", 960),
+  ...both("panel-timetable", "pronote-panel", 960, {}, { clicks: ['[data-action="tab"][data-tab="timetable"]'] }),
+  ...both("panel-homework", "pronote-panel", 960, {}, { clicks: ['[data-action="tab"][data-tab="homework"]'] }),
   ...both("panel-grades", "pronote-panel", 960, ALEX, { clicks: ['[data-action="tab"][data-tab="grades"]'] }),
+  ...both("panel-school-life", "pronote-panel", 960, {}, { clicks: ['[data-action="tab"][data-tab="school_life"]'] }),
   // On a phone, with the normal header and the tall one (`phone_header: tall`).
   ...both("phone", "pronote-panel", 390, {}, { height: 520 }),
   ...both("phone-tall", "pronote-panel", 390, { phone_header: "tall" }, { height: 520 }),

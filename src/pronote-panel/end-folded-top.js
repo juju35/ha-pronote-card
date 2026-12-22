@@ -1,6 +1,7 @@
 // ── End of the folded top bar ──
 import { PANEL_STYLE, PANEL_TABS, STUDENT_KEY } from "./sidebar-panel.js";
 import { pronotePanelFold } from "./core.js";
+import { HD_ICON_OF, HD_STYLE, hdEmpty, hdHeader } from "./header.js";
 import { PRONOTE_PHONE_CSS, pronotePanelPhoneWatch } from "./phone.js";
 import { pronoteBadge } from "./sidebar-badge.js";
 
@@ -216,37 +217,57 @@ export class PronotePanel extends PronoteCard {
     if (ids.length) this._hass.callService("homeassistant", "update_entity", { entity_id: ids });
   }
 
-  // The top bar (charter: illustrated, full width): the student shown as the title, so that switching student
-  // changes it, the class under it, the students as a segmented choice (first names), a round refresh button.
-  _bar(s, students, days) {
+  // The top bar (charter: illustrated, full width), one per tab (see header.js). Today: the student shown as the title and
+  // the class under it, the pill of the day. The other tabs: their name, their own pill and line, the student first. With
+  // several students, a segmented choice (first names) under the title.
+  _bar(s, students, days, tab = "today") {
     const c = this._config;
-    const night = isNight(this._hass, c) ? " night" : "";
+    const dark = isNight(this._hass, c);
+    const night = dark ? " night" : "";
     const menu = "<ha-menu-button></ha-menu-button>";
     if (!days) {
-      return `<div class="pbar banner${night}">${deskSvg("none", !!night)}<div class="htext">${menu}<div class="type-icon idle">${svgIcon(
+      const { style, picture } = hdEmpty(this, dark);
+      return `<div class="pbar banner${night}" style="${style}">${picture}<div class="htext">${menu}<div class="type-icon idle">${svgIcon(
         "school",
       )}</div><div class="titles"><div class="trow"><div class="name">${esc(c.title || "Pronote")}</div></div></div></div></div>`;
     }
-    const b = this._bannerState(s, days);
-    const alert = b.icon === "crit" || b.icon === "warn";
-    const todo = this._homework(s).filter((h) => !h.done).length;
-    const state = alert ? b.icon : s.entities.homework ? (todo ? "active" : "ok") : b.icon;
-    const chip = alert ? this._chip(s, days, b.icon) : this._chip(s);
-    const title = (students.length === 1 && c.title) || studentName(this._hass, s);
-    const sub = this._subtitle(s);
-    const seg =
-      students.length > 1
-        ? `<div class="seg" role="group" aria-label="${esc(this._t("students"))}">${students
-            .map((x) => {
-              const name = studentName(this._hass, x);
-              return `<button data-action="student" data-id="${esc(x.id)}" aria-pressed="${x === s}" title="${esc(name)}">${esc(name.split(/\s+/)[0] || name)}</button>`;
-            })
-            .join("")}</div>`
-        : "";
+    const head = hdHeader(this, s, days, tab, dark);
+    const own = tab !== "today";
+    let state;
+    let chip;
+    if (own) {
+      const [tone, text, entity] = head.pill;
+      state = tone;
+      chip = entity ? this._chipHtml(tone, text, entity) : `<span class="chip ${tone}" title="${esc(text)}"><span class="dot"></span><span class="chip-text">${esc(text)}</span></span>`;
+    } else {
+      const b = this._bannerState(s, days);
+      const alert = b.icon === "crit" || b.icon === "warn";
+      const todo = this._homework(s).filter((h) => !h.done).length;
+      state = alert ? b.icon : s.entities.homework ? (todo ? "active" : "ok") : b.icon;
+      chip = alert ? this._chip(s, days, b.icon) : this._chip(s);
+    }
+    const several = students.length > 1;
+    const student = (!several && c.title) || head.name;
+    const title = own ? `${esc(this._t(tab))}${several ? "" : `<span class="who"> · ${esc(head.first)}</span>`}` : esc(student);
+    const line = head.line ? esc(head.line) : "";
+    // The student is told by the choice when there are several, else by the title (Today) or before the line
+    const sub = own
+      ? several
+        ? line && `<div class="sub">${line}</div>`
+        : `<div class="sub"><span class="w">${esc(student)}${line ? " · " : ""}</span>${line}</div>`
+      : this._subHtml(this._subtitle(s));
+    const seg = several
+      ? `<div class="seg" role="group" aria-label="${esc(this._t("students"))}">${students
+          .map((x) => {
+            const name = studentName(this._hass, x);
+            return `<button data-action="student" data-id="${esc(x.id)}" aria-pressed="${x === s}" title="${esc(name)}">${esc(name.split(/\s+/)[0] || name)}</button>`;
+          })
+          .join("")}</div>`
+      : "";
     const refresh = esc(this._t("refresh"));
-    return `<div class="pbar banner${night}">${deskSvg(b.scene, !!night, b.stamp, b.count, this._closure?.scene)}
-      <div class="htext">${menu}<div class="type-icon${state ? ` ${state}` : ""}">${svgIcon("school")}</div><div class="titles">
-        <div class="trow"><div class="name">${esc(title)}</div>${chip}</div>${this._subHtml(sub)}${seg}</div></div>
+    return `<div class="pbar banner at-${tab}${night}" style="${head.style}">${head.picture}
+      <div class="htext">${menu}<div class="type-icon${state ? ` ${state}` : ""}">${svgIcon(HD_ICON_OF[tab])}</div><div class="titles">
+        <div class="trow"><div class="name">${title}</div>${chip}</div>${several ? `<div class="hrow">${seg}${sub}</div>` : sub}</div></div>
       <div class="rbtns"><button class="rbtn" data-action="refresh" title="${refresh}" aria-label="${refresh}">${svgIcon("refresh")}</button></div></div>`;
   }
 
@@ -306,7 +327,7 @@ export class PronotePanel extends PronoteCard {
 
   _render() {
     const ctx = this._context();
-    if (ctx.error) return `<style>${BASE_STYLE}${SCENE_STYLE}${BANNER_STYLE}${PANEL_STYLE}${PRONOTE_PHONE_CSS}</style><div class="page">${this._bar({}, [])}<main>${ctx.error}</main></div>`;
+    if (ctx.error) return `<style>${BASE_STYLE}${SCENE_STYLE}${BANNER_STYLE}${PANEL_STYLE}${HD_STYLE}${PRONOTE_PHONE_CSS}</style><div class="page">${this._bar({}, [])}<main>${ctx.error}</main></div>`;
     const { students, s, days } = ctx;
     const tab = PANEL_TABS.includes(this._tab) ? this._tab : PANEL_TABS.includes(this._config.default_tab) ? this._config.default_tab : "today";
     const body = {
@@ -316,8 +337,8 @@ export class PronotePanel extends PronoteCard {
       grades: () => this._pane("", "", this._grades(s), { cls: "cols" }),
       school_life: () => this._pane("", "", this._schoolLife(s), { cls: "cols" }),
     }[tab]();
-    return `<style>${BASE_STYLE}${SCENE_STYLE}${FULL_STYLE}${DIALOG_STYLE}${BANNER_STYLE}${PANEL_STYLE}${PRONOTE_PHONE_CSS}</style>
-      <div class="page">${this._bar(s, students, days)}${this._tabBar(tab, s)}<main>${body}</main></div>`;
+    return `<style>${BASE_STYLE}${SCENE_STYLE}${FULL_STYLE}${DIALOG_STYLE}${BANNER_STYLE}${PANEL_STYLE}${HD_STYLE}${PRONOTE_PHONE_CSS}</style>
+      <div class="page">${this._bar(s, students, days, tab)}${this._tabBar(tab, s)}<main>${body}</main></div>`;
   }
 }
 

@@ -11,13 +11,11 @@ export const STUDENT_KEY = "pronote-panel-student";
 export const PANEL_STYLE = `
   :host { display: block; min-height: 100%; background: transparent; color: var(--primary-text-color); --pc-natural-width: auto; }
   :host::before { display: none; }
-  /* The top bar: the cards' illustrated banner across the page (wall, desk, parquet), the student shown as its title,
-     the students as a segmented choice under the subtitle, round glass buttons at the right; the text tabs under it. */
+  /* The top bar: the picture of the tab across the page (see header.js), its title and pill, the students as a segmented
+     choice under it, round glass buttons at the right; the text tabs under it. */
   .pbar { container-type: inline-size; flex: none; }
   .pbar ha-menu-button { flex: none; margin: 0 -6px 0 -4px; color: inherit; }
-  .pbar .pc-desk { right: 44px; --sf2: 26px; }
-  .pbar .htext { left: 4px; right: calc(min(200px, calc(62% - 44px)) * .52 + 44px); }
-  @container (max-width: 340px) { .pbar .pc-desk { display: none; } .pbar .htext { right: 48px; } }
+  .pbar .htext { left: 4px; }
   .pbar .rbtns { position: absolute; z-index: 2; right: 8px; top: 8px; display: flex; gap: 6px; }
   .rbtn { all: unset; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none;
           color: #33506b; background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); backdrop-filter: blur(4px); }
