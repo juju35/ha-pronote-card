@@ -6,7 +6,7 @@ export function schoolNotice(view, now = new Date()) {
   const states = hass.states;
   const options = { ...view._panel?.config, ...view._config };
   const id = (key, fallback) => {
-    const value = options[key] || states["input_text." + key]?.state;
+    const value = options[key] || states[`input_text.${key}`]?.state;
     return /^calendar\.[a-z0-9_]+$/.test(value) ? value : fallback;
   };
   const schoolId = id("school_calendar", "calendar.vacances_scolaires");
