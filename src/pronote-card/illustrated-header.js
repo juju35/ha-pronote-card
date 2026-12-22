@@ -34,11 +34,11 @@ export const deskSvg = (state, uid, stamp = "", count = 0, closure = "") => {
   const books = `<g transform="translate(160 62)"><rect x="-16" y="-4" width="32" height="4" rx=".6" fill="#2f80ed"/><rect x="-14" y="-8" width="28" height="4" rx=".6" fill="#f5b400"/><rect x="-15" y="-12" width="30" height="4" rx=".6" fill="#43a047"/>
       ${state === "none" ? "" : `<rect x="-13" y="-16" width="26" height="4" rx=".6" fill="#8e5bd6"/>`}</g>`;
   const bag = `<g transform="translate(120 62)"><path d="M-8 -30q0-8 8-8t8 8" stroke="#c43a3a" stroke-width="2.4" fill="none"/><rect x="-16" y="-30" width="32" height="30" rx="5" fill="url(#pc-bag-${uid})"/>
-      <rect x="-10" y="-22" width="20" height="10" rx="2" fill="#c43a3a"/><rect x="-2" y="-14" width="4" height="4" rx="1" fill="#f5c84a"/></g>`;
+      <rect x="-10" y="-22" width="20" height="10" rx="2" fill="#c43a3a"/><path d="M-13 -6v-17q0 -4 5 -4H8q5 0 5 4v17M-8 -5H8" stroke="#fff1df" stroke-width=".8" opacity=".65" fill="none" stroke-dasharray="2 1.5"/><path d="M-7 -19H7" stroke="#fff" opacity=".5"/><path d="M6 -19v4" stroke="#ffc65b" stroke-width="1.6"/><rect x="-2" y="-14" width="4" height="4" rx="1" fill="#f5c84a"/></g>`;
   const waiting = state !== "none" && state !== "done";
-  const things = closure ? `<g>${closureSceneSvg(closure, waiting)}</g>${waiting ? `${books}${top}` : ""}` : `${bag}
+  const things = closure ? `<g>${closureSceneSvg(closure, waiting)}</g>${waiting ? `${books}<path d="M148 60h22m-19 -4h18m-20 -4h22" stroke="#fff" opacity=".64" stroke-width="1.6" stroke-linecap="round"/>${top}` : ""}` : `${bag}
     ${books}
-    ${top}`;
+    <path d="M148 60h22m-19 -4h18m-20 -4h22" stroke="#fff" opacity=".64" stroke-width="1.6" stroke-linecap="round"/>${top}`;
   return `<div class="pc-ground" aria-hidden="true"></div><svg class="pc-desk ${state}" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
     <defs><linearGradient id="pc-bag-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee5a5f"/><stop offset="1" stop-color="#d63c42"/></linearGradient></defs>
     <rect class="desk-leg" x="100" y="65" width="3" height="15"/><rect class="desk-leg" x="193" y="65" width="3" height="15"/>
