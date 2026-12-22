@@ -46,5 +46,5 @@ export const PRONOTE_PHONE_CSS = `
   :host([ph-tall]) .pbar.banner { height: calc(118px + var(--ph-t,0px)); }
   :host([ph-tall]) .pbar .htext { bottom: 38px; right: calc(48px + var(--ph-r,0px)); }
   :host([ph-tall]) .pbar .rbtns { top: calc(18px + var(--ph-t,0px)); }
-  :host([ph-tall]) .pbar .pc-desk { display: block; right: calc(8px + var(--ph-r,0px)); width: 130px; height: 52px; }
+  :host([ph-tall]) .pbar .pc-desk { display: block; right: 0; width: 150px; height: 52px; --sf0: 0px; --sf1: 24px; --sf2: 0px; }
 `;

@@ -1,16 +1,21 @@
 // ── Illustrated header ──
-// The banner: the title on the left over a warm wall, and at the right a desk with the school bag, a pile of
-// exercise books and what the student's day is at: "homework" (homework to do for the next school day: the pen
-// writes on the sheet), "grade" (a grade of the last days: the teacher's stamp lands on the test paper),
-// "message" (unread school information: the envelope bobs, its badge counts them), "done" (that homework all done:
-// a green check is drawn on the sheet, sparkles twinkle), "none" (no homework: the books stay closed, the pencil
-// rests). A 10 px parquet strip runs under the whole banner; the desk's feet stand on it. Drawn in a 200 × 80
-// picture anchored bottom right; while school is closed (`closure`, the season), closureSceneSvg replaces the bag and,
-// when nothing is waiting on the desk, the books; `uid` keeps each card's ids apart on a page with several cards.
+// The banner: the title on the left over the wall, and at the right the student's desk (cork board, laptop, schoolbag)
+// with what the student's day is at: "homework" (homework to do for the next school day: the pen writes on the sheet, a
+// badge counts it), "grade" (a grade of the last days: the teacher's stamp lands on the test paper), "message" (unread
+// school information: the envelope bobs, its badge counts them), "done" (that homework all done: a green check is drawn on
+// the sheet, sparkles twinkle), "none" (no homework: the laptop is off, an apple waits on the books). A 10 px floor strip runs
+// under the whole banner. Drawn in a 230 × 80 picture (x 200 to 430) anchored bottom right; while school is closed
+// (`closure`, the season), closureSceneSvg adds a suitcase and the season's piece. No ids, so that two cards on a page
+// never share one.
 import { closureSceneSvg } from "./closure-scene.js";
+import { studentDeskSvg } from "./student-desk.js";
 import { esc } from "./core.js";
 
-export const deskSvg = (state, uid, stamp = "", count = 0, closure = "") => {
+export const deskSvg = (state, night, stamp = "", count = 0, closure = "") => {
+  const badge = (x, y) =>
+    count
+      ? `<g class="count"><circle cx="${x}" cy="${y}" r="5" fill="#e5383b"/><text x="${x}" y="${y + 2.3}" text-anchor="middle" font-size="6.4" font-weight="700" fill="#fff" font-family="sans-serif">${count > 9 ? "9+" : count}</text></g>`
+      : "";
   const sheet = (body) =>
     `<g class="sheet" transform="translate(170 26)"><rect x="-13" y="-11" width="26" height="22" rx="2" fill="#fff" stroke="#c9ced6"/>${body}</g>`;
   const lines = `<path d="M-8 -5h16M-8 0h12M-8 5h14" stroke="#c3cad3" stroke-width="1.2" stroke-linecap="round"/>`;
@@ -20,53 +25,56 @@ export const deskSvg = (state, uid, stamp = "", count = 0, closure = "") => {
   const pen = `<g class="pen" transform="translate(-8 -5)"><g><path d="M0 0l1.6-4.4 7.6-11 2.8 2-7.6 11z" fill="#f5b400" stroke="#9a7000" stroke-width=".5"/><path d="M0 0l1.6-4.4 2.8 2z" fill="#3c3c3c"/></g></g>`;
   const fs = stamp.length > 3 ? 4.6 : stamp.length > 2 ? 5.4 : 6.4;
   const top = {
-    homework: sheet(`${writing}${pen}`),
+    homework: `${sheet(`${writing}${pen}`)}${badge(183, 15)}`,
     done: `${sheet(`${lines}<g class="tick"><circle cx="7" cy="6" r="6" fill="var(--pc-ok)"/><path class="check" d="M4 6.3l2 2 4-4.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" pathLength="20"/></g>`)}
       <g class="sparkles" fill="#f6c343"><path class="s1" d="M190 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path class="s2" d="M150 12l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path class="s3" d="M192 36l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></g>`,
     grade: sheet(
       `<path d="M-9 -6h14M-9 -1h10" stroke="#c3cad3" stroke-width="1.2" stroke-linecap="round"/><g transform="rotate(-12 4 4)"><g class="stamp"><circle cx="4" cy="4" r="8" fill="rgba(229,72,77,.08)" stroke="#e5484d" stroke-width="1.4"/><text x="4" y="${4 + fs * 0.36}" text-anchor="middle" font-size="${fs}" font-weight="700" font-family="sans-serif" fill="#e5484d">${esc(stamp)}</text></g></g>`,
     ),
-    message: `<g class="bubble"><rect x="152" y="12" width="36" height="22" rx="4" fill="#fff" stroke="#c9ced6"/><path d="M156 16l14 8 14-8" stroke="#2f80ed" stroke-width="1.2" fill="none" stroke-linejoin="round"/>${
-      count ? `<g class="count"><circle cx="188" cy="12" r="5" fill="#e5484d"/><text x="188" y="14.3" text-anchor="middle" font-size="6.4" font-weight="700" fill="#fff" font-family="sans-serif">${count > 9 ? "9+" : count}</text></g>` : ""
-    }</g>`,
-    none: `<g class="rest"><path d="M146 47.6l26-3.2" stroke="#f5b400" stroke-width="2.2" stroke-linecap="round"/><path d="M146 47.6l-2.6.3" stroke="#3c3c3c" stroke-width="2.2" stroke-linecap="round"/></g>`,
+    message: `<g class="bubble"><rect x="152" y="12" width="36" height="22" rx="4" fill="#fff" stroke="#c9ced6"/><path d="M156 16l14 8 14-8" stroke="#2f80ed" stroke-width="1.2" fill="none" stroke-linejoin="round"/>${badge(188, 12)}</g>`,
+    none: closure ? "" : `<rect x="308" y="75" width="28" height="5" fill="#2f80ed" rx="1"/><rect x="310" y="70" width="25" height="5" fill="#f5b400" rx="1"/><rect x="309" y="65" width="26" height="5" fill="#43a047" rx="1"/><path d="M313 77.5h14M315 72.5h13M314 67.5h11" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="M318 65q-7 -3 -5 -8q2 -4 6 -2q4 -2 6 2q2 5 -5 8Z" fill="#e5383b"/><path d="M319.5 55.5q0 -3 2.5 -4" stroke="#5a7a2e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
   }[state];
-  const books = `<g transform="translate(160 62)"><rect x="-16" y="-4" width="32" height="4" rx=".6" fill="#2f80ed"/><rect x="-14" y="-8" width="28" height="4" rx=".6" fill="#f5b400"/><rect x="-15" y="-12" width="30" height="4" rx=".6" fill="#43a047"/>
-      ${state === "none" ? "" : `<rect x="-13" y="-16" width="26" height="4" rx=".6" fill="#8e5bd6"/>`}</g>`;
-  const bag = `<g transform="translate(120 62)"><path d="M-8 -30q0-8 8-8t8 8" stroke="#c43a3a" stroke-width="2.4" fill="none"/><rect x="-16" y="-30" width="32" height="30" rx="5" fill="url(#pc-bag-${uid})"/>
-      <rect x="-10" y="-22" width="20" height="10" rx="2" fill="#c43a3a"/><path d="M-13 -6v-17q0 -4 5 -4H8q5 0 5 4v17M-8 -5H8" stroke="#fff1df" stroke-width=".8" opacity=".65" fill="none" stroke-dasharray="2 1.5"/><path d="M-7 -19H7" stroke="#fff" opacity=".5"/><path d="M6 -19v4" stroke="#ffc65b" stroke-width="1.6"/><rect x="-2" y="-14" width="4" height="4" rx="1" fill="#f5c84a"/></g>`;
-  const waiting = state !== "none" && state !== "done";
-  const things = closure ? `<g>${closureSceneSvg(closure, waiting)}</g>${waiting ? `${books}<path d="M148 60h22m-19 -4h18m-20 -4h22" stroke="#fff" opacity=".64" stroke-width="1.6" stroke-linecap="round"/>${top}` : ""}` : `${bag}
-    ${books}
-    <path d="M148 60h22m-19 -4h18m-20 -4h22" stroke="#fff" opacity=".64" stroke-width="1.6" stroke-linecap="round"/>${top}`;
-  return `<div class="pc-ground" aria-hidden="true"></div><svg class="pc-desk ${state}" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="pc-bag-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee5a5f"/><stop offset="1" stop-color="#d63c42"/></linearGradient></defs>
-    <rect class="desk-leg" x="100" y="65" width="3" height="15"/><rect class="desk-leg" x="193" y="65" width="3" height="15"/>
-    <rect class="desk-top" x="96" y="62" width="104" height="3" rx=".6"/>
-    ${things}
+  // Where the sheet or the envelope is: above the headphones; above the lamp while school is closed.
+  const place = closure ? "translate(192 -5)" : "translate(233 -3)";
+  const waiting = state === "none" ? top : closure && state === "done" ? "" : `<g transform="${place}">${top}</g>`;
+  return `<div class="pc-ground" aria-hidden="true"></div><svg class="pc-desk ${state}" viewBox="200 0 230 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+    ${studentDeskSvg(state, night, stamp, count, closure)}${closure ? closureSceneSvg(closure, night) : ""}
+    ${waiting}
   </svg>`;
 };
 
+// The picture fades in right of the header's text, whatever its length and the card's width: --sf0 and --sf1 are where
+// the fade starts and ends in the picture. `limit`: the share of the picture the text may cover at most.
+export const fitScene = (root, text, limit) => {
+  const banner = root?.querySelector?.(".banner");
+  const box = banner?.querySelector?.(".pc-desk")?.getBoundingClientRect?.();
+  if (!box?.width || !banner.style?.setProperty) return;
+  let end = 0;
+  for (const n of banner.querySelectorAll(text)) {
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    end = Math.max(end, Math.min(n.getBoundingClientRect().right, range.getBoundingClientRect().right));
+  }
+  const from = Math.round(Math.min(Math.max(end - box.left - 4, 0), box.width * limit));
+  banner.style.setProperty("--sf0", `${from}px`);
+  banner.style.setProperty("--sf1", `${from + Math.round(box.width * 0.15)}px`);
+};
+
 export const BANNER_STYLE = `
-  .banner { position: relative; overflow: hidden; height: 90px; --g: 10px; color: #2b2118; background: #fdf3e7; }
-  .banner { --cl-snow: #a9c3da; --cl-edge: #c9d6e2; }
-  .banner.night { color: #fff; background: #2a2a36; --cl-snow: #fff; --cl-edge: #e9edf3; }
-  .pc-desk { position: absolute; right: 0; bottom: 10px; height: 80px; width: min(200px, 62%); overflow: visible; }
-  .pc-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
-               background: repeating-linear-gradient(90deg, #c99a6b 0 38px, #b98a5c 38px 40px); box-shadow: inset 0 2px 0 #a97c50; }
-  .night .pc-ground { background: repeating-linear-gradient(90deg, #4a3a2c 0 38px, #3e3024 38px 40px); box-shadow: inset 0 2px 0 #5c4836; }
-  .desk-top { fill: #c9b79c; } .desk-leg { fill: #b5a184; }
-  .night .desk-top { fill: #3c4558; } .night .desk-leg { fill: #333b4c; }
-  .night .pc-desk > g, .night .pc-desk .sheet { filter: brightness(.9); }
-  /* The mini card's detail button sits top right: the desk moves aside so that it never hides the sheet. */
-  .zoomable .pc-desk { right: 28px; width: min(200px, calc(62% - 28px)); }
-  .zoomable .htext { right: calc(min(200px, calc(62% - 28px)) * .52 + 28px); }
+  .banner { position: relative; overflow: hidden; height: 90px; --g: 10px; color: #0d2a45; background: linear-gradient(#fff, #fff) 0 calc(100% - 10px) / 100% 6px no-repeat, linear-gradient(#e4f3ec, #c3e2d3); }
+  .banner.night { color: #fff; background: linear-gradient(#3b4a57, #3b4a57) 0 calc(100% - 10px) / 100% 6px no-repeat, linear-gradient(#20362d, #2d4a3e); }
+  .pc-desk { position: absolute; right: 0; bottom: 10px; width: 230px; height: 80px; overflow: hidden;
+             -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); }
+  .pc-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(#b98a5c, #b98a5c) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, #dcb077 0 40px, #c79a5f 40px 41px); }
+  .night .pc-ground { background: linear-gradient(#6b5335, #6b5335) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, #5b4630 0 40px, #4a3825 40px 41px); }
+  .night .pc-desk .sheet { filter: brightness(.9); }
   .htext { position: absolute; z-index: 1; left: 12px; top: 0; bottom: 10px; right: calc(min(200px, 62%) * .52);
            display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .zoomable .htext { right: calc(min(200px, calc(62% - 28px)) * .52 + 28px); }
   .htext .titles { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .htext .name { font-size: 16px; font-weight: 500; }
-  .banner .sub { color: #6b5a48; }
-  .banner .status { font-size: 12px; line-height: 16px; color: #3f3226; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .banner .sub { color: #3b5b78; }
+  .banner .status { font-size: 12px; line-height: 16px; color: #24405e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .banner.night .sub { color: rgba(255,255,255,.66); }
   .banner.night .status { color: rgba(255,255,255,.86); }
   /* The round icon on the wall: white glass, the icon in the colour of the status. */
@@ -101,7 +109,8 @@ export const BANNER_STYLE = `
   @keyframes pc-stamp { 0% { transform: scale(1.8); opacity: 0; } 12%, 88% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
   @keyframes pc-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
   @keyframes pc-pulse { from { transform: scale(1); } to { transform: scale(1.18); } }
-  /* Narrow card: no room for the desk beside the text, the wall alone stays. */
+  /* Narrow card: a smaller picture, then the wall alone. */
+  @container (max-width: 330px) { .pc-desk { width: 172px; height: 60px; } }
   @container (max-width: 260px) { .pc-desk { display: none; } .htext, .zoomable .htext { right: 40px; } }
 `;
 

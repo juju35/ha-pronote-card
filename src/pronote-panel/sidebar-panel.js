@@ -15,7 +15,7 @@ export const PANEL_STYLE = `
      the students as a segmented choice under the subtitle, round glass buttons at the right; the text tabs under it. */
   .pbar { container-type: inline-size; flex: none; }
   .pbar ha-menu-button { flex: none; margin: 0 -6px 0 -4px; color: inherit; }
-  .pbar .pc-desk { right: 44px; width: min(200px, calc(62% - 44px)); }
+  .pbar .pc-desk { right: 44px; --sf2: 26px; }
   .pbar .htext { left: 4px; right: calc(min(200px, calc(62% - 44px)) * .52 + 44px); }
   @container (max-width: 340px) { .pbar .pc-desk { display: none; } .pbar .htext { right: 48px; } }
   .pbar .rbtns { position: absolute; z-index: 2; right: 8px; top: 8px; display: flex; gap: 6px; }

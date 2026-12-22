@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn as the student's desk, day and night: a cork board with the timetable, a laptop, a lamp, headphones and the schoolbag.
+- The homework, the new grade, the message and the finished homework keep their animations; the laptop shows the number or the grade, a badge counts the homework left, and an apple waits on the books when there is none.
+- During the school holidays a suitcase waits with a decorated fir tree, a snowman, tulips, a parasol, a pumpkin, or bunting and balloons on a public holiday; what is waiting stays shown over it.
+- The picture fades in right of the text, whatever the length of the title and the width of the card; the panel shows it too, on the tall phone header as well.
+
 ## 1.10.0 - 2026-12-22
 
 ### Features

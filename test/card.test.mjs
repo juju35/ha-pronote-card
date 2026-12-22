@@ -453,9 +453,11 @@ test("night: illustration_theme first, then the dark theme alone (a light theme 
   assert.equal(night({ illustration_theme: "day" }, sun("below_horizon")), false);
 });
 
-test("each card has its own SVG ids", () => {
-  const ids = [render(pc.PronoteCard, ALEX), render(pc.PronoteMiniCard, ALEX)].map((c) => html(c).match(/id="(pc-bag-\d+)"/)[1]);
-  assert.notEqual(ids[0], ids[1]);
+test("the header's picture has no id to share between two cards", () => {
+  const picture = html(render(pc.PronoteCard, ALEX)).match(/<svg class="pc-desk[\s\S]*?<div class="htext">/)[0];
+  assert.doesNotMatch(picture, /id=/);
+  assert.match(picture, /class="count"/, "the homework left is counted");
+  assert.doesNotMatch(picture, /cl-bag/, "no suitcase on a school day");
 });
 
 test("the card is translated, numbers and dates in the card's language", () => {
@@ -589,8 +591,8 @@ test("a school closure is drawn in the header: the season's picture, its name in
   for (const Card of [pc.PronoteCard, pc.PronoteMiniCard]) {
     let out = html(render(Card, ALEX, makeHass(closed("Christmas holidays"))));
     assert.match(out, /<div class="sub closed" title="[^"]*Christmas holidays">[\s\S]*?<span> ?Christmas holidays<\/span><\/div>/);
-    assert.match(out, /var\(--cl-snow/, "the snow of the Christmas picture");
-    assert.doesNotMatch(out, /url\(#pc-bag/, "no schoolbag");
+    assert.match(out, /class="cl-snow"/, "the snow of the Christmas picture");
+    assert.match(out, /class="cl-bag"/, "a suitcase");
     assert.match(out, /class="chip/, "the status pill stays");
     out = html(render(Card, { ...ALEX, illustration: false }, makeHass(closed("Christmas holidays"))));
     assert.match(out, /class="sub closed"/, "named without the picture too");

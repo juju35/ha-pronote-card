@@ -7,9 +7,8 @@ import { colorOf, fmtNum, parseNum, safeUrl, svgIcon } from "./numbers.js";
 import { findStudents, studentName } from "./registries.js";
 import { BASE_STYLE, CLOSE_GUARD_MS, isOutside, watchOutside } from "./styles.js";
 import { sceneSvg } from "./picture.js";
-import { BANNER_STYLE, deskSvg, isNight } from "./illustrated-header.js";
+import { BANNER_STYLE, deskSvg, fitScene, isNight } from "./illustrated-header.js";
 
-export let bannerUid = 0;
 
 export const lessonState = (l, nowMs) => {
   const start = Date.parse(l.start_at);
@@ -56,7 +55,6 @@ export class PronoteBase extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._html = "";
     this._toggled = new Map();
-    this._uid = ++bannerUid;
     this.shadowRoot.addEventListener("click", (ev) => this._onClick(ev));
     // No rewrite of the card between the press and the release: Home Assistant updates the card several times a
     // second, and a rewrite under the pointer replaces the element pressed, so that the click lands on the card
@@ -255,6 +253,7 @@ export class PronoteBase extends HTMLElement {
       t.classList.remove("below");
       if (!fits()) t.classList.add("below");
     }
+    fitScene(root, ".htext :is(.name, .sub, .status, .chip, .seg)", 0.5);
   }
 
   // The focused element, as what finds it again in the next render (its tag, data attributes and rank).
@@ -551,7 +550,7 @@ export class PronoteBase extends HTMLElement {
     const zoom = this._zoomButton();
     return `
       <div class="banner${isNight(this._hass, this._config) ? " night" : ""}${zoom ? " zoomable" : ""}">
-        ${deskSvg(b.scene, this._uid, b.stamp, b.count, this._closure?.scene)}
+        ${deskSvg(b.scene, isNight(this._hass, this._config), b.stamp, b.count, this._closure?.scene)}
         <div class="htext">
           <div class="type-icon${icon ? ` ${icon}` : ""}">${svgIcon("school")}</div>
           <div class="titles">

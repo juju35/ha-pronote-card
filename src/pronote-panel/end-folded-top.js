@@ -223,7 +223,7 @@ export class PronotePanel extends PronoteCard {
     const night = isNight(this._hass, c) ? " night" : "";
     const menu = "<ha-menu-button></ha-menu-button>";
     if (!days) {
-      return `<div class="pbar banner${night}">${deskSvg("none", this._uid)}<div class="htext">${menu}<div class="type-icon idle">${svgIcon(
+      return `<div class="pbar banner${night}">${deskSvg("none", !!night)}<div class="htext">${menu}<div class="type-icon idle">${svgIcon(
         "school",
       )}</div><div class="titles"><div class="trow"><div class="name">${esc(c.title || "Pronote")}</div></div></div></div></div>`;
     }
@@ -244,7 +244,7 @@ export class PronotePanel extends PronoteCard {
             .join("")}</div>`
         : "";
     const refresh = esc(this._t("refresh"));
-    return `<div class="pbar banner${night}">${deskSvg(b.scene, this._uid, b.stamp, b.count, this._closure?.scene)}
+    return `<div class="pbar banner${night}">${deskSvg(b.scene, !!night, b.stamp, b.count, this._closure?.scene)}
       <div class="htext">${menu}<div class="type-icon${state ? ` ${state}` : ""}">${svgIcon("school")}</div><div class="titles">
         <div class="trow"><div class="name">${esc(title)}</div>${chip}</div>${this._subHtml(sub)}${seg}</div></div>
       <div class="rbtns"><button class="rbtn" data-action="refresh" title="${refresh}" aria-label="${refresh}">${svgIcon("refresh")}</button></div></div>`;
