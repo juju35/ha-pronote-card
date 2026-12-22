@@ -455,7 +455,7 @@ test("night: illustration_theme first, then the dark theme alone (a light theme 
 
 test("the header's picture has no id to share between two cards", () => {
   const picture = html(render(pc.PronoteCard, ALEX)).match(/<svg class="pc-desk[\s\S]*?<div class="htext">/)[0];
-  assert.doesNotMatch(picture, /id=/);
+  assert.doesNotMatch(picture, /\bid=/);
   assert.match(picture, /class="count"/, "the homework left is counted");
   assert.doesNotMatch(picture, /cl-bag/, "no suitcase on a school day");
 });
