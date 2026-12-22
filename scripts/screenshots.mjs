@@ -80,8 +80,8 @@ const PAGE_ANIMATIONS = `window.__animations = () => {
 
 // Opens a card on a fresh page, with the clock frozen at NOW in Paris, and mounts it with the mock hass;
 // `overrides` patch the mock states for this capture only.
-async function openCard(browser, { file, type, config, theme, width, overrides }) {
-  const context = await browser.newContext({ deviceScaleFactor: 2, viewport: { width: 1000, height: 2000 }, timezoneId: "Europe/Paris", locale: "en-GB" });
+async function openCard(browser, { file, type, config, theme, width, overrides, height }) {
+  const context = await browser.newContext({ deviceScaleFactor: 2, viewport: height ? { width: width + 32, height: height + 32 } : { width: 1000, height: 2000 }, timezoneId: "Europe/Paris", locale: "en-GB" });
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(NOW));
   page.on("pageerror", (err) => {
@@ -137,7 +137,7 @@ for (const s of shots) {
       a.currentTime = 1200;
     }
   });
-  await page.screenshot({ path: join(work, `${s.file}.png`), clip: await clip(page, s.width) });
+  await page.screenshot({ path: join(work, `${s.file}.png`), clip: s.height ? { x: 16, y: 16, width: s.width, height: s.height } : await clip(page, s.width) });
   keep(join(work, `${s.file}.png`), `${s.file}.png`);
   await context.close();
 }

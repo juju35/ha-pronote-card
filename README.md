@@ -222,9 +222,10 @@ panel_custom:
       devices: [Alex Moreau, Sam Moreau]
       default_tab: today    # today, timetable, homework, grades or school_life
       max_grades: 10        # 10 by default on the panel
+      phone_header: tall    # normal by default; tall: 118 px on phones, the scene under the title
 ```
 
-`config` takes the options of the full card (`device`, `devices`, `title`, `show_room`, `show_teacher`, `show_canceled`, `show_done_homework`, `show_class_average`, `show_min_max`, `show_coefficient`, `show_periods`, `show_picture`, `max_grades`, `illustration_theme`, `language`), plus `default_tab`, which can also be `today`. Sections are always unfolded on the panel.
+`config` takes the options of the full card (`device`, `devices`, `title`, `show_room`, `show_teacher`, `show_canceled`, `show_done_homework`, `show_class_average`, `show_min_max`, `show_coefficient`, `show_periods`, `show_picture`, `max_grades`, `illustration_theme`, `language`), plus `default_tab`, which can also be `today`. `phone_header: tall` gives phones a 118 px header, with the desk under the title and the students; from the Companion app, the header runs up to the edges of the screen either way. Sections are always unfolded on the panel.
 
 | Today | Grades (dark theme) |
 |---|---|
@@ -295,6 +296,8 @@ Expanded by its detail button: the full card.
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/screenshots/panel.png" alt="panel today" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/screenshots/panel-dark.png" alt="panel today dark" width="480"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/screenshots/panel-grades.png" alt="panel grades" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/screenshots/panel-grades-dark.png" alt="panel grades dark" width="480"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/screenshots/phone.png" alt="On a phone" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/screenshots/phone-dark.png" alt="On a phone, dark" width="260"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/screenshots/phone-tall.png" alt="On a phone, tall header" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/screenshots/phone-tall-dark.png" alt="On a phone, tall header, dark" width="260"> |
 
 ### Animations
 
