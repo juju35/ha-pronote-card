@@ -613,3 +613,14 @@ test("the header's button opens the sidebar panel at its address, only with the 
   card.hass = { ...card.hass, panels };
   assert.match(html(card), link);
 });
+
+test("a click on the button to the panel, stopped just after the popup closes, does not load the page", () => {
+  const card = render(pc.PronoteCard);
+  let prevented = 0;
+  const press = () => card._onClick({ composedPath: () => [{ className: "open-panel", dataset: { focus: "open-panel" } }], stopPropagation() {}, preventDefault: () => prevented++ });
+  press();
+  assert.equal(prevented, 0, "in normal use, Home Assistant handles the link");
+  card._popupClosedAt = Number.POSITIVE_INFINITY; // closed this very moment, whatever the frozen clock
+  press();
+  assert.equal(prevented, 1);
+});

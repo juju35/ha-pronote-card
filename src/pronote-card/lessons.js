@@ -281,6 +281,8 @@ export class PronoteBase extends HTMLElement {
     const path = ev.composedPath();
     const el = path.find((n) => n.dataset && (n.dataset.entity || n.dataset.action));
     if (!this._popup && now() - (this._popupClosedAt ?? 0) < CLOSE_GUARD_MS) {
+      // The button to the panel is a link: its click stopped here, the browser would load the whole page.
+      if (path.some((n) => n.className === "open-panel")) ev.preventDefault();
       ev.stopPropagation();
       return;
     }
