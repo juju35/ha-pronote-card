@@ -1,5 +1,6 @@
 // STRINGS — "lv"; a missing key falls back to English.
 export default {
+  open_panel: "Atvērt paneli",
   timetable: "Stundu saraksts",
   homework: "Mājasdarbi",
   grades: "Atzīmes",

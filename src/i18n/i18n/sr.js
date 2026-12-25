@@ -1,5 +1,6 @@
 // STRINGS — "sr"; a missing key falls back to English.
 export default {
+  open_panel: "Отвори панел",
   timetable: "Распоред часова",
   homework: "Домаћи задаци",
   grades: "Оцене",

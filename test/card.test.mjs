@@ -599,3 +599,17 @@ test("a school closure is drawn in the header: the season's picture, its name in
     assert.doesNotMatch(html(render(Card, ALEX, makeHass({}))), /sub closed/);
   }
 });
+
+test("the header's button opens the sidebar panel at its address, only with the panel", () => {
+  const panels = { school: { component_name: "custom", config: { _panel_custom: { name: "pronote-panel" } } }, map: { component_name: "map" } };
+  const link = /<a class="open-panel" data-focus="open-panel" href="\/school" title="Open the panel" aria-label="Open the panel">/;
+  for (const Card of [pc.PronoteCard, pc.PronoteMiniCard])
+    for (const illustration of [true, false]) {
+      assert.match(html(render(Card, { illustration }, makeHass({}, { panels }))), link);
+      assert.doesNotMatch(html(render(Card, { illustration }, makeHass({}, { panels: { map: panels.map } }))), /<a class="open-panel"/);
+    }
+  // It comes with the panel, without waiting for a new state.
+  const card = render(pc.PronoteCard);
+  card.hass = { ...card.hass, panels };
+  assert.match(html(card), link);
+});

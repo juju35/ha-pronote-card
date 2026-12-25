@@ -8,9 +8,6 @@
 export const BADGE_KEY = "pronote-panel-count";
 export const BADGE_EVERY_MS = 15000;
 
-export const pronotePanelOf = (hass) =>
-  Object.entries(hass?.panels || {}).find(([, p]) => p?.component_name === "custom" && p.config?._panel_custom?.name === "pronote-panel");
-
 // The homework not done of the panel's students (all the students when its config names none), or 0.
 export const pronoteBadgeCount = (hass, config = {}) => {
   const found = findStudents(hass, config || {});

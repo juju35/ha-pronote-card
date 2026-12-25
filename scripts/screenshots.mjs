@@ -97,7 +97,7 @@ async function openCard(browser, { file, type, config, theme, width, overrides, 
       for (const [id, o] of Object.entries(overrides || {})) states[id] = { ...states[id], ...o };
       const el = document.createElement(type);
       el.setConfig({ type: `custom:${type}`, ...config });
-      el.hass = { states, entities, devices, language: "en", locale: { language: "en" }, themes: { darkMode: theme === "dark" }, callService: () => {} };
+      el.hass = { states, entities, devices, language: "en", locale: { language: "en" }, panels: { pronote: { component_name: "custom", config: { _panel_custom: { name: "pronote-panel" } } } }, themes: { darkMode: theme === "dark" }, callService: () => {} };
       document.getElementById("root").appendChild(el);
     },
     { type, config, states, entities, devices, overrides, theme },

@@ -84,11 +84,12 @@ export const BANNER_STYLE = `
   .banner.night .type-icon .icon, .banner.night .type-icon:is(.ok, .warn, .crit, .idle, .active) .icon { fill: color-mix(in srgb, var(--pc-tint) 72%, #fff); }
   .banner .chip { line-height: 16px; background: color-mix(in srgb, var(--c) 18%, rgba(255,255,255,.78)); color: color-mix(in srgb, var(--c) 45%, #0d2a45); }
   .banner.night .chip { background: color-mix(in srgb, var(--c) 30%, rgba(8,18,38,.55)); color: color-mix(in srgb, var(--c) 35%, #ffffff); }
-  .banner .zoom { position: absolute; z-index: 2; top: 5px; right: 5px; margin: 0; display: grid; place-items: center; color: #33506b;
+  .banner :is(.zoom, .open-panel) { position: absolute; z-index: 2; top: 5px; right: 5px; margin: 0; display: grid; place-items: center; color: #33506b;
                   background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); backdrop-filter: blur(4px); }
-  .banner .zoom:hover { background: rgba(255,255,255,.75); color: #33506b; }
-  .banner.night .zoom { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
-  .banner.night .zoom:hover { background: rgba(255,255,255,.22); color: #fff; }
+  .banner :is(.zoom, .open-panel):hover { background: rgba(255,255,255,.75); color: #33506b; }
+  .banner .open-panel:has(+ .zoom) { right: 33px; }
+  .banner.night :is(.zoom, .open-panel) { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+  .banner.night :is(.zoom, .open-panel):hover { background: rgba(255,255,255,.22); color: #fff; }
   .pc-desk .write { stroke-dasharray: 10; stroke-dashoffset: 0; }
   .pc-desk.homework .write { animation: pc-write 3s linear infinite; }
   .pc-desk.homework .w2 { animation-name: pc-write2; } .pc-desk.homework .w3 { animation-name: pc-write3; }
@@ -111,7 +112,7 @@ export const BANNER_STYLE = `
   @keyframes pc-pulse { from { transform: scale(1); } to { transform: scale(1.18); } }
   /* Narrow card: a smaller picture, then the wall alone. */
   @container (max-width: 330px) { .pc-desk { width: 172px; height: 60px; } }
-  @container (max-width: 260px) { .pc-desk { display: none; } .htext, .zoomable .htext { right: 40px; } }
+  @container (max-width: 260px) { .pc-desk { display: none; } .htext, .zoomable .htext { right: 40px; } .two .htext { right: 64px; } }
 `;
 
 // Night picture: forced by illustration_theme, else Home Assistant's dark theme alone (a light theme keeps the day

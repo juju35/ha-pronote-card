@@ -233,6 +233,8 @@ panel_custom:
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/screenshots/panel.png" alt="panel today" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/screenshots/panel-grades-dark.png" alt="panel grades dark" width="480"> |
 
+With the panel in your configuration, a round button at the top right of the cards' header opens it, whatever its `url_path`; it stays hidden for the users who cannot open the panel (`require_admin`).
+
 ## Screenshots
 
 All screenshots use made-up students, schools and teachers, with the clock set on a Tuesday at 10:20.

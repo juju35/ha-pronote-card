@@ -1,5 +1,6 @@
 // STRINGS — "fr"; a missing key falls back to English.
 export default {
+  open_panel: "Ouvrir le panneau",
   timetable: "Emploi du temps",
   homework: "Devoirs",
   grades: "Notes",

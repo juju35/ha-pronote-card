@@ -1,5 +1,6 @@
 // STRINGS — "ro"; a missing key falls back to English.
 export default {
+  open_panel: "Deschide panoul",
   timetable: "Orar",
   homework: "Teme",
   grades: "Note",
