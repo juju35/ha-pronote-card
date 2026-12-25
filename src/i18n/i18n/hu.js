@@ -1,5 +1,6 @@
 // STRINGS — "hu"; a missing key falls back to English.
 export default {
+  open_panel: "Panel megnyitása",
   timetable: "Órarend",
   homework: "Házi feladat",
   grades: "Jegyek",

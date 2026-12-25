@@ -1,5 +1,6 @@
 // STRINGS — "cs"; a missing key falls back to English.
 export default {
+  open_panel: "Otevřít panel",
   timetable: "Rozvrh",
   homework: "Domácí úkoly",
   grades: "Známky",

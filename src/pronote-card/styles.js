@@ -65,10 +65,10 @@ export const BASE_STYLE = `
   .tab .badge { font-size: 11px; min-width: 16px; padding: 0 5px; border-radius: 8px; box-sizing: border-box; text-align: center; line-height: 16px;
                 background: color-mix(in srgb, var(--pc-active) 18%, transparent); color: color-mix(in srgb, var(--pc-active) 55%, var(--primary-text-color)); }
   .students .tab { font-size: 14px; }
-  .zoom { all: unset; flex: none; cursor: pointer; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 50%;
+  :is(.zoom, .open-panel) { all: unset; flex: none; cursor: pointer; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 50%;
           display: grid; place-items: center; color: var(--secondary-text-color); }
-  .zoom .icon { width: 16px; height: 16px; }
-  .zoom:hover { background: color-mix(in srgb, var(--pc-idle) 16%, transparent); color: var(--primary-text-color); }
+  :is(.zoom, .open-panel) .icon { width: 16px; height: 16px; }
+  :is(.zoom, .open-panel):hover { background: color-mix(in srgb, var(--pc-idle) 16%, transparent); color: var(--primary-text-color); }
   .content { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 12px; }
   .content.hero-wrap { padding-bottom: 4px; }
   .empty { font-size: 13px; color: var(--secondary-text-color); padding: 4px 0; }
