@@ -1,4 +1,4 @@
-// The status pill in Chromium (skipped without it; CI runs it), in en, fr, de, hu, el and ru, from 190 to 500 px, on
+// The status pill in Chromium (skipped without it, but not in CI), in en, fr, de, hu, el and ru, from 190 to 500 px, on
 // the full card and the mini card (compact and expanded): the pill sits right after the title only when
 // the whole title and the whole label fit there (the title is then not cut), else on its own line under the subtitle
 // (only when it could not fit beside the whole title); its label is whole or only its dot shows (always at 190 px);
@@ -16,7 +16,10 @@ let chromium;
 try {
   ({ chromium } = await import("playwright"));
 } catch {}
-const browser = await chromium?.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}).catch(() => null);
+const browser = await chromium?.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}).catch((err) => {
+  if (process.env.CI) throw err;
+  return null;
+});
 
 const HA_CARD = `if (!customElements.get("ha-card")) customElements.define("ha-card", class extends HTMLElement { constructor() { super();
   this.attachShadow({ mode: "open" }).innerHTML = "<style>:host{display:block;border:1px solid #ddd;overflow:hidden}</style><slot></slot>"; } });`;
@@ -45,47 +48,53 @@ test("status pill: beside the whole title when both fit, else under the subtitle
         for (const lang of ["en", "fr", "de", "hu", "el", "ru"]) {
           const hass = { themes: {}, callService() {}, callWS: async () => ({}), ...base, language: lang, locale: { ...(base.locale || {}), language: lang } };
           for (const width of [190, 245, 300, 400, 460, 500]) {
+            // Every card of this language and width at once: most of a run is spent waiting for frames.
+            document.body.innerHTML = "";
+            const cards = [];
             for (const [type, zoom, illustration] of CARDS) {
               for (const title of [undefined, "Alex", "Alexandra-Charlotte Moreau-Lefebvre de la Tour"]) {
-                document.body.innerHTML = "";
                 const box = document.body.appendChild(document.createElement("div"));
                 box.style.width = `${width}px`;
                 const card = document.createElement(type);
                 card.setConfig({ type: `custom:${type}`, ...{ device: "Alex Moreau" }, ...(title ? { title } : {}), ...(illustration ? {} : { illustration: false }) });
                 card.hass = hass;
                 box.appendChild(card);
-                await frames(2);
-                const r = card.shadowRoot;
-                if (zoom) r.querySelector(".zoom").dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true, detail: 1 }));
-                await frames(4);
-                const tag = `${lang} ${type}${zoom ? " zoomed" : ""}${illustration ? "" : " classic"} ${width}px${title ? ` "${title.slice(0, 10)}"` : ""}`;
-                const chip = [...r.querySelectorAll(".titles .chip")].find((c) => c.getClientRects().length);
-                if (!chip) {
-                  if (illustration) out.push(`${tag}: no pill`);
-                  continue;
-                }
-                const text = chip.querySelector(".chip-text");
-                const dotOnly = !text || getComputedStyle(text).display === "none";
-                if (!dotOnly && (text.scrollWidth > text.clientWidth + 0.5 || text.clientWidth === 0)) out.push(`${tag}: label cut`);
-                if (width <= 200 && !dotOnly) out.push(`${tag}: label shown at ${width}px`);
-                const name = chip.closest(".titles").querySelector(".name");
-                const nb = name.getBoundingClientRect();
-                const cb = chip.getBoundingClientRect();
-                const onRow = Math.abs(cb.top + cb.height / 2 - (nb.top + nb.height / 2)) < 3;
-                if (onRow && full(name) > name.clientWidth + 1) out.push(`${tag}: title cut beside the pill`);
-                if (onRow && cb.left - nb.right > 10.5) out.push(`${tag}: pill ${Math.round(cb.left - nb.right)}px after the title`);
-                const room = name.closest(".titles").getBoundingClientRect().width;
-                if (!onRow && full(name) + 8 + cb.width <= room - 1) out.push(`${tag}: pill under the subtitle although it fits beside the title`);
-                const bannerEl = chip.closest(".banner");
-                if (!bannerEl) continue;
-                const banner = bannerEl.getBoundingClientRect();
-                const ground = banner.bottom - 10;
-                for (const el of [chip, name, ...chip.closest(".titles").querySelectorAll(".sub, .state")]) {
-                  const b = el.getBoundingClientRect();
-                  if (!b.height || getComputedStyle(el).display === "none") continue;
-                  if (b.bottom > ground + 0.5 || b.top < banner.top - 0.5 || b.right > banner.right + 0.5 || b.left < banner.left - 0.5)
-                    out.push(`${tag}: ${el.className} out of the banner or over the strip`);
-                }
+                cards.push({ card, type, zoom, illustration, title });
+              }
+            }
+            await frames(2);
+            for (const { card, zoom } of cards) if (zoom) card.shadowRoot.querySelector(".zoom").dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true, detail: 1 }));
+            await frames(4);
+            for (const { card, type, zoom, illustration, title } of cards) {
+              const r = card.shadowRoot;
+              const tag = `${lang} ${type}${zoom ? " zoomed" : ""}${illustration ? "" : " classic"} ${width}px${title ? ` "${title.slice(0, 10)}"` : ""}`;
+              if (!!card._zoomed !== zoom) out.push(`${tag}: not expanded, or folded back by another card`);
+              const chip = [...r.querySelectorAll(".titles .chip")].find((c) => c.getClientRects().length);
+              if (!chip) {
+                if (illustration) out.push(`${tag}: no pill`);
+                continue;
+              }
+              const text = chip.querySelector(".chip-text");
+              const dotOnly = !text || getComputedStyle(text).display === "none";
+              if (!dotOnly && (text.scrollWidth > text.clientWidth + 0.5 || text.clientWidth === 0)) out.push(`${tag}: label cut`);
+              if (width <= 200 && !dotOnly) out.push(`${tag}: label shown at ${width}px`);
+              const name = chip.closest(".titles").querySelector(".name");
+              const nb = name.getBoundingClientRect();
+              const cb = chip.getBoundingClientRect();
+              const onRow = Math.abs(cb.top + cb.height / 2 - (nb.top + nb.height / 2)) < 3;
+              if (onRow && full(name) > name.clientWidth + 1) out.push(`${tag}: title cut beside the pill`);
+              if (onRow && cb.left - nb.right > 10.5) out.push(`${tag}: pill ${Math.round(cb.left - nb.right)}px after the title`);
+              const room = name.closest(".titles").getBoundingClientRect().width;
+              if (!onRow && full(name) + 8 + cb.width <= room - 1) out.push(`${tag}: pill under the subtitle although it fits beside the title`);
+              const bannerEl = chip.closest(".banner");
+              if (!bannerEl) continue;
+              const banner = bannerEl.getBoundingClientRect();
+              const ground = banner.bottom - 10;
+              for (const el of [chip, name, ...chip.closest(".titles").querySelectorAll(".sub, .state")]) {
+                const b = el.getBoundingClientRect();
+                if (!b.height || getComputedStyle(el).display === "none") continue;
+                if (b.bottom > ground + 0.5 || b.top < banner.top - 0.5 || b.right > banner.right + 0.5 || b.left < banner.left - 0.5)
+                  out.push(`${tag}: ${el.className} out of the banner or over the strip`);
               }
             }
           }
