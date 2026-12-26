@@ -193,6 +193,28 @@ export class PronoteBase extends HTMLElement {
     return id ? this._hass.states[id] : undefined;
   }
 
+  // Writes the card, the same <ha-card> from one draw to the next: a new one stays empty until its own first render, a
+  // moment later, and measuring the status pill or giving the focus back in between would lay the page out without the
+  // card, which moves its scroll position.
+  _fill(html) {
+    const root = this.shadowRoot;
+    const card = root.querySelector("ha-card");
+    const next = card && document.createElement("template");
+    if (next) next.innerHTML = html;
+    const fresh = next?.content.querySelector("ha-card");
+    if (!fresh) {
+      root.innerHTML = html;
+      return;
+    }
+    for (const { name } of [...card.attributes]) card.removeAttribute(name);
+    for (const { name, value } of fresh.attributes) card.setAttribute(name, value);
+    card.replaceChildren(...fresh.childNodes);
+    const nodes = [...next.content.childNodes];
+    for (const node of [...root.childNodes]) if (node !== card) node.remove();
+    card.before(...nodes.slice(0, nodes.indexOf(fresh)));
+    card.after(...nodes.slice(nodes.indexOf(fresh) + 1));
+  }
+
   _update() {
     if (!this._hass || !this._config) return;
     // A press in progress: drawn once released (see _onPressStart).
@@ -210,7 +232,7 @@ export class PronoteBase extends HTMLElement {
     if (html === this._html) return;
     const kept = this._popup || this._byPointer ? null : this._focusedSpot();
     this._html = html;
-    this.shadowRoot.innerHTML = html;
+    this._fill(html);
     this._fitPill();
     if (kept) this._restoreFocus(kept);
     if (this._popup) this.shadowRoot.querySelector('.modal [data-action="popup_close"]')?.focus?.({ preventScroll: true });

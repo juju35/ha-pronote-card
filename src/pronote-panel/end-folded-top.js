@@ -115,7 +115,13 @@ export class PronotePanel extends PronoteCard {
     const kept = this._popup ? null : this._focusedSpot();
     const folded = Boolean(this.hasAttribute?.("pf-folded"));
     this._html = html;
+    // New <ha-card> stay empty until their own first render, a moment later: the panel keeps its height meanwhile, as
+    // the layout reads below would otherwise move the page's scroll position.
+    if (this.style) this.style.minHeight = `${this.offsetHeight}px`;
     this.shadowRoot.innerHTML = html;
+    globalThis.requestAnimationFrame?.(() => {
+      if (this.style) this.style.minHeight = "";
+    });
     this._attachFold(folded);
     this._syncMenu();
     if (kept) this._restoreFocus(kept);
