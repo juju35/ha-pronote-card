@@ -8,6 +8,7 @@ import { findStudents, studentName } from "./registries.js";
 import { BASE_STYLE, CLOSE_GUARD_MS, isOutside, watchOutside } from "./styles.js";
 import { sceneSvg } from "./picture.js";
 import { BANNER_STYLE, deskSvg, fitScene, isNight } from "./illustrated-header.js";
+import { rcMorph } from "./in-place-redraw.js";
 
 
 export const lessonState = (l, nowMs) => {
@@ -193,26 +194,10 @@ export class PronoteBase extends HTMLElement {
     return id ? this._hass.states[id] : undefined;
   }
 
-  // Writes the card, the same <ha-card> from one draw to the next: a new one stays empty until its own first render, a
-  // moment later, and measuring the status pill or giving the focus back in between would lay the page out without the
-  // card, which moves its scroll position.
+  // Writes the card in place (see rcMorph): the nodes stay, so the page keeps its scroll position, the card its
+  // animations and its focus.
   _fill(html) {
-    const root = this.shadowRoot;
-    const card = root.querySelector("ha-card");
-    const next = card && document.createElement("template");
-    if (next) next.innerHTML = html;
-    const fresh = next?.content.querySelector("ha-card");
-    if (!fresh) {
-      root.innerHTML = html;
-      return;
-    }
-    for (const { name } of [...card.attributes]) card.removeAttribute(name);
-    for (const { name, value } of fresh.attributes) card.setAttribute(name, value);
-    card.replaceChildren(...fresh.childNodes);
-    const nodes = [...next.content.childNodes];
-    for (const node of [...root.childNodes]) if (node !== card) node.remove();
-    card.before(...nodes.slice(0, nodes.indexOf(fresh)));
-    card.after(...nodes.slice(nodes.indexOf(fresh) + 1));
+    rcMorph(this.shadowRoot, html);
   }
 
   _update() {
@@ -238,12 +223,23 @@ export class PronoteBase extends HTMLElement {
     if (this._popup) this.shadowRoot.querySelector('.modal [data-action="popup_close"]')?.focus?.({ preventScroll: true });
   }
 
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
+  _fitPill() {
+    const { style } = this;
+    if (style) style.minHeight = `${this._fitHeight || 0}px`;
+    this._measurePill();
+    if (!style) return;
+    style.minHeight = "";
+    this._fitHeight = this.offsetHeight;
+  }
+
   // The status pill goes right after the title only when the whole title and the whole label fit there; otherwise it
   // takes a line of its own under the subtitle (.below, the subtitle kept to one line, its whole text in its tooltip).
   // When the label does not fit that line either, or the banner has no room for the lines above its ground strip, the
   // pill keeps its dot only (.dot-only, back beside the title when the dot fits there). Measured after render, so that
   // it holds in every language.
-  _fitPill() {
+  _measurePill() {
     const root = this.shadowRoot;
     if (!root?.querySelectorAll || typeof getComputedStyle !== "function") return;
     for (const t of root.querySelectorAll(".titles")) {
