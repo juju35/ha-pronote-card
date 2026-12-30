@@ -70,6 +70,7 @@ This builds on other Home Assistant integrations, so keep the `## Supported inte
 - Translations: one file per language in `i18n/<lang>.js` (`export default { … };`), gathered by the table file next to them and rebuilt into a single object literal at build for `scripts/i18n-split.mjs`.
 - Tests evaluate the bundle (`test/source.mjs`), not a source file.
 - The panel's top bar, one per tab: `src/pronote-panel/header.js` (what each tab says, `HD_HEADS`), `header-scenes.js` (one scene per tab, day and night), `header-kit.js` (drawing bricks; ids are counted per picture, so that the same data gives the same HTML) and `header-icons.js`.
+- `npm run build` ends with `scripts/minify.mjs` (esbuild): what is released and captured is minified, never the sources or what the unit tests read.
 
 ## Translations
 - English is the source. Keep every language in sync when a user-facing string changes.
