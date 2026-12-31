@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-pronote-card/main/brand/icon.png" alt="Pronote Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-pronote-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Lovelace cards for Home Assistant showing the school life of your children from **Pronote**, the school management software used by French schools: today's and the next school day's **timetable** (canceled and changed lessons stand out), **homework** (done or to do), latest **grades** and **averages**, **evaluations** and **school life** (absences, late arrivals, punishments, menus, information), for one or several students. An optional **sidebar panel** shows the same on a full page.
 
 The cards work on top of the community [Pronote integration](https://github.com/delphiki/hass-pronote). Entities are **discovered automatically** from the Home Assistant registries: every Pronote account is a student, you don't pick its sensors one by one, and it works whatever your Home Assistant language or entity ids.
