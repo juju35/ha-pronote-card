@@ -78,6 +78,7 @@ export default {
   show_title: "Zobrazit název",
   show_subtitle: "Zobrazit podnázev",
   show_picture: "Zobrazit obrázek",
+  animations: "Animace",
   illustration: "Ilustrované záhlaví",
   illustration_theme: "Téma ilustrace",
   theme_auto: "Automaticky: noc s tmavým motivem, den se světlým motivem",

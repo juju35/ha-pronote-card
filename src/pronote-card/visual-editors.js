@@ -112,6 +112,7 @@ export class PronoteCardEditor extends PronoteEditorBase {
   static get toggles() {
     return [
       ["illustration", true],
+      ["animations", true],
       ["show_title", true],
       ["show_subtitle", true],
       ["show_picture", true],

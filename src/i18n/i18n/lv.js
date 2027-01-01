@@ -78,6 +78,7 @@ export default {
   show_title: "Rādīt virsrakstu",
   show_subtitle: "Rādīt apakšvirsrakstu",
   show_picture: "Rādīt attēlu",
+  animations: "Animācijas",
   illustration: "Ilustrēta galvene",
   illustration_theme: "Ilustrācijas tēma",
   theme_auto: "Automātiski: nakts ar tumšu tēmu, diena ar gaišu tēmu",

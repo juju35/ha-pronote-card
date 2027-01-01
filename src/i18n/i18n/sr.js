@@ -78,6 +78,7 @@ export default {
   show_title: "Прикажи наслов",
   show_subtitle: "Прикажи поднаслов",
   show_picture: "Прикажи слику",
+  animations: "Анимације",
   illustration: "Илустровано заглавље",
   illustration_theme: "Тема илустрације",
   theme_auto: "Аутоматски: ноћ уз тамну тему, дан уз светлу тему",

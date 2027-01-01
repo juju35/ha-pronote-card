@@ -78,6 +78,7 @@ export default {
   show_title: "Cím megjelenítése",
   show_subtitle: "Alcím megjelenítése",
   show_picture: "Kép megjelenítése",
+  animations: "Animációk",
   illustration: "Illusztrált fejléc",
   illustration_theme: "Az illusztráció témája",
   theme_auto: "Automatikus: éjszaka sötét témával, nappal világos témával",

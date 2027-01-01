@@ -78,6 +78,7 @@ export default {
   show_title: "Mostrar o título",
   show_subtitle: "Mostrar o subtítulo",
   show_picture: "Mostrar a ilustração",
+  animations: "Animações",
   illustration: "Cabeçalho ilustrado",
   illustration_theme: "Tema da ilustração",
   theme_auto: "Automático: noite com um tema escuro, dia com um tema claro",

@@ -78,6 +78,7 @@ export default {
   show_title: "Afișează titlul",
   show_subtitle: "Afișează subtitlul",
   show_picture: "Afișează imaginea",
+  animations: "Animații",
   illustration: "Antet ilustrat",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat: noapte cu o temă întunecată, zi cu o temă luminoasă",
