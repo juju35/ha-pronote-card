@@ -78,6 +78,7 @@ export default {
   show_title: "Показывать заголовок",
   show_subtitle: "Показывать подзаголовок",
   show_picture: "Показывать изображение",
+  animations: "Анимации",
   illustration: "Иллюстрированный заголовок",
   illustration_theme: "Тема иллюстрации",
   theme_auto: "Автоматически: ночь при тёмной теме, день при светлой теме",

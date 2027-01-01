@@ -180,6 +180,7 @@ language: fr
 | `devices` | both | All students | Several students, in the order of their tabs (set by the visual editor of the full card) |
 | `title` | both | Student name | Card title, when the card shows one student |
 | `illustration` | both | `true` | Illustrated header (desk scene following the homework, grades and school information, with the status on the wall); `false` shows the classic header with the status chip |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | Day or night version of the illustration: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_title` | both | `true` | Show the title in the header (e.g. `false` under a section heading of your own) |
 | `show_subtitle` | both | `true` | Show the class and the school under the title (the name of a school closure is always shown) |

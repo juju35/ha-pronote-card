@@ -78,6 +78,7 @@ export default {
   show_title: "Titel tonen",
   show_subtitle: "Ondertitel tonen",
   show_picture: "Afbeelding tonen",
+  animations: "Animaties",
   illustration: "Geïllustreerde koptekst",
   illustration_theme: "Thema van de illustratie",
   theme_auto: "Automatisch: nacht met een donker thema, dag met een licht thema",

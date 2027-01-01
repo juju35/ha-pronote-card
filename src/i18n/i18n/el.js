@@ -78,6 +78,7 @@ export default {
   show_title: "Εμφάνιση τίτλου",
   show_subtitle: "Εμφάνιση υπότιτλου",
   show_picture: "Εμφάνιση εικόνας",
+  animations: "Κινούμενα σχέδια",
   illustration: "Εικονογραφημένη κεφαλίδα",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματο: νύχτα με σκούρο θέμα, μέρα με ανοιχτό θέμα",

@@ -78,6 +78,7 @@ export default {
   show_title: "Prikaži naslov",
   show_subtitle: "Prikaži podnaslov",
   show_picture: "Prikaži sliko",
+  animations: "Animacije",
   illustration: "Ilustrirana glava",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Samodejno: noč s temno temo, dan s svetlo temo",
